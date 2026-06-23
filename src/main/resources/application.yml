@@ -1,0 +1,53 @@
+server:
+  port: 8080
+  servlet:
+    context-path: /api
+
+spring:
+  application:
+    name: ipakmarkt
+
+  datasource:
+    url: jdbc:h2:mem:ipakmarkt;DB_CLOSE_DELAY=-1;DB_CLOSE_ON_EXIT=FALSE
+    username: sa
+    password:
+    driver-class-name: org.h2.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+        dialect: org.hibernate.dialect.H2Dialect
+
+  mail:
+    host: smtp.gmail.com
+    port: 587
+    username: test@ipakmarkt.uz
+    password: 
+    properties:
+      mail:
+        smtp:
+          auth: true
+          starttls:
+            enable: true
+
+app:
+  jwt:
+    # A base64 encoded HMAC-SHA256 key (at least 256 bits)
+    secret: dGhpc2lzYW1pbm5pbXVtMjU2Yml0c2VjcmV0a2V5Zm9ydGVzdGluZ2pwYXNzd29yZA==
+    # 15 minutes (in milliseconds)
+    accessTokenExpirationMs: 900000
+    # 30 days (in milliseconds)
+    refreshTokenExpirationMs: 2592000000
+  otp:
+    expirationMinutes: 5
+
+springdoc:
+  api-docs:
+    path: /v3/api-docs
+  swagger-ui:
+    path: /swagger-ui.html
+    operationsSorter: method
